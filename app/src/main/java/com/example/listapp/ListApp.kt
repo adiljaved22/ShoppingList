@@ -57,6 +57,17 @@ fun ShoppingListApp() {
                     Shoppingitemedit(
                         ItemTobeEdit = currentItem,
                         oneditcomplete = { editedname, editedquantity ->
+                    /*        Yahaan phir se map chal raha hai:
+
+                            if condition check karta hai: id match hui ya nahi
+
+                                    Jis item ki id == currentItem.id hoti hai, uska:
+
+                            Name aur Quantity update hoti hai
+
+                                    isediting = false kiya jata hai taake edit mode se nikle
+
+                            Baaki sab items unchanged rehte hain*/
                             sitems = sitems.map {
                                 if (it.id == currentItem.id) {
                                     it.copy(
@@ -73,11 +84,23 @@ fun ShoppingListApp() {
                     ShoppingListItem(
                         item = currentItem,
                         oneditclick = {
+                      /*      Tum loop kar rahay ho har item pe (map)
+
+                            Sirf uss item ko isediting = true banate ho jiska id == currentItem.id
+
+                            Baaki sab ko isediting = false (kyunki id match nahi hui)*/
                             sitems = sitems.map {
                                 it.copy(isediting = it.id == currentItem.id)
                             }
                         },
                         ondeleteclick = {
+                            /*filter { condition } = keep only items that pass the condition
+
+                            Humein chahiye wo item hatana jiska id match karta hai
+
+                                    So we keep only those where id != currentItem.id
+*/
+
                             sitems = sitems.filter { it.id != currentItem.id }
                         }
                     )
